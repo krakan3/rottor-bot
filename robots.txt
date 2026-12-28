@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rottor-bot.online/sitemap.xml

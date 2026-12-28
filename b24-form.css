@@ -1,0 +1,95 @@
+/* =========================================================================
+   РОТТОР-БОТ · design-clean/b24-form.css
+   «Мост» между дизайном сайта и встроенной CRM-формой Битрикс24.
+
+   Код формы Битрикс24 (виджет сайта) стоит внутри контейнера
+   <div class="form cta-form b24-slot"> ... </div> на месте, где раньше
+   была форма-заглушка. Карточку (белый фон, отступы, скругление, тень)
+   рисуют классы .form и .cta-form из site.css, а .b24-slot лишь
+   ограничивает правила ниже, чтобы не задеть остальной сайт.
+
+   Битрикс24 приносит собственные классы (b24-form-…) и инлайн-стили.
+   Правила перекрашивают форму под дизайн-систему: цвета и шрифты берутся
+   из тех же переменных (--signal, --line-2, --f-body и т.д.).
+
+   Если виджет поменяет разметку: откройте страницу, F12 → «Инспектировать»
+   на нужном поле, посмотрите его класс и добавьте правило с префиксом
+   .b24-slot. Цвета берите из переменных site.css.
+   ========================================================================= */
+
+/* ---------- оболочка формы ---------- */
+.cta-form.b24-slot{min-width:0}
+.b24-slot .b24-form-wrapper{width:100%!important;max-width:none!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.b24-slot .b24-form{width:100%!important;max-width:none!important;padding:0!important;background:transparent!important;font:400 16px/1.5 var(--f-body)!important;color:var(--ink-2)!important}
+.b24-slot .b24-form-content{padding:0!important}
+.b24-slot .b24-form-field,
+.b24-slot .b24-form-control-container{margin-bottom:16px!important}
+
+/* ---------- заголовок и описание формы ---------- */
+.b24-slot .b24-form-header{padding:0 0 18px!important;text-align:left!important}
+.b24-slot .b24-form-header-title{font:700 clamp(19px,1.45vw,22px)/1.25 var(--f-display)!important;letter-spacing:-.01em!important;color:var(--ink)!important;text-align:left!important}
+.b24-slot .b24-form-header-description{font:400 15px/1.55 var(--f-body)!important;color:var(--mute)!important;text-align:left!important}
+
+/* ---------- подписи полей ---------- */
+.b24-slot .b24-form-control-label{font:500 13px/1.2 var(--f-body)!important;color:var(--ink)!important;margin-bottom:8px!important;opacity:1!important}
+
+/* ---------- поля ввода: input, textarea, select ---------- */
+.b24-slot .b24-form-control,
+.b24-slot .b24-form-control-string input,
+.b24-slot .b24-form-control-string textarea,
+.b24-slot input.b24-form-control,
+.b24-slot textarea.b24-form-control,
+.b24-slot select.b24-form-control{
+  width:100%!important;min-height:54px!important;height:auto!important;padding:14px 16px!important;
+  border:1.5px solid var(--line-2)!important;border-radius:var(--r-sm)!important;
+  background:var(--paper)!important;box-shadow:none!important;
+  font:400 16px/1.3 var(--f-body)!important;color:var(--ink)!important;
+  transition:border-color .2s,box-shadow .2s!important}
+.b24-slot .b24-form-control:hover{border-color:#A9B9D3!important}
+.b24-slot .b24-form-control:focus{border-color:var(--signal)!important;box-shadow:0 0 0 4px rgba(30,102,245,.15)!important;outline:none!important}
+
+/* заполненное поле: подпись виджета всплывает в верхний угол — освобождаем под неё место */
+.b24-slot .b24-form-control.b24-form-control-not-empty{padding:26px 16px 8px!important}
+/* выпадающий список: справа остаются крестик «очистить» и стрелка */
+.b24-slot .b24-form-control-list .b24-form-control{padding-right:76px!important}
+/* многострочное поле: его подпись всегда сверху */
+.b24-slot .b24-form-control-text textarea.b24-form-control{min-height:116px!important;padding:34px 16px 14px!important}
+.b24-slot .b24-form-control::placeholder{color:#9AA5BB!important;opacity:1!important}
+.b24-slot .b24-form-control[aria-invalid="true"],
+.b24-slot .b24-form-control-alert + .b24-form-control,
+.b24-slot .b24-form-control.err{border-color:var(--loss)!important}
+
+/* чекбокс согласия */
+.b24-slot .b24-form-control-checkbox input,
+.b24-slot .b24-form-field-agreement input[type="checkbox"]{width:18px!important;height:18px!important;min-height:0!important;accent-color:var(--signal)!important}
+.b24-slot .b24-form-control-checkbox label,
+.b24-slot .b24-form-field-agreement label{font:400 13px/1.45 var(--f-body)!important;color:var(--mute)!important}
+
+/* подсказка об ошибке */
+.b24-slot .b24-form-control-alert,
+.b24-slot .b24-form-control-alert-message{font:500 12px/1.4 var(--f-body)!important;color:var(--loss)!important;margin-top:6px!important}
+
+/* ---------- кнопка отправки (повторяет .btn-primary сайта) ---------- */
+.b24-slot .b24-form-btn-container{padding:0!important;margin-top:8px!important}
+.b24-slot .b24-form-btn{
+  width:100%!important;min-height:60px!important;height:auto!important;padding:0 28px!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  border:1px solid #1450C9!important;border-radius:16px!important;cursor:pointer!important;
+  color:#fff!important;
+  background:linear-gradient(180deg,#3D80FF 0%,#1E66F5 52%,#1756D6 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -2px 0 rgba(6,24,74,.18),0 1px 2px rgba(11,22,48,.18),0 14px 28px -12px rgba(30,102,245,.75)!important;
+  font:600 16px/1.1 var(--f-body)!important;letter-spacing:-.01em!important;
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease)!important}
+.b24-slot .b24-form-btn:hover{transform:translateY(-2px)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -2px 0 rgba(6,24,74,.18),0 0 0 4px rgba(90,162,255,.22),0 20px 36px -14px rgba(30,102,245,.85)!important}
+.b24-slot .b24-form-btn:active{transform:translateY(1px) scale(.99)!important}
+.b24-slot .b24-form-btn-text{font:inherit!important;color:inherit!important}
+
+/* ---------- сообщение «спасибо, заявка отправлена» ---------- */
+.b24-slot .b24-form-state-container{font:400 16px/1.5 var(--f-body)!important;color:var(--ink)!important}
+.b24-slot .b24-form-success{font:600 16px/1.45 var(--f-body)!important;color:var(--ok)!important}
+
+/* ---------- мобильная ширина: ничего не вылезает за карточку ---------- */
+@media (max-width:639px){
+  .b24-slot .b24-form-control{min-height:50px!important}
+  .b24-slot .b24-form-btn{min-height:56px!important;padding:0 20px!important}
+}
